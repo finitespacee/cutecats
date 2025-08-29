@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cute Coquette Cats</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #ffe6f0;
+      font-family: 'Playfair Display', serif;
+      color: #6e3a4c;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      transition: background-color 0.5s, background-image 0.5s;
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 4em;
+      margin-top: 30px;
+      color: #d63384;
+    }
+
+    p.description {
+      font-size: 1.2em;
+      max-width: 800px;
+      margin: 20px auto;
+      line-height: 1.6;
+    }
+
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .gallery img {
+      border: 4px dotted #f8b6d2;
+      border-radius: 10px;
+      width: 250px;
+      height: auto;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    .video-container {
+      margin: 40px auto;
+      max-width: 560px;
+      border: 5px solid #f3c6d3;
+      border-radius: 15px;
+      overflow: hidden;
+    }
+
+    button {
+      background-color: #d63384;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 20px 10px;
+      font-size: 1em;
+      border-radius: 5px;
+      cursor: pointer;
+      font-family: 'Playfair Display', serif;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #b52c70;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 20px;
+      font-size: 0.9em;
+      background-color: #fcd6e3;
+      color: #8b4f66;
+    }
+
+    .background-selector {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Cute Coquette Cats 🐾</h1>
+
+  <p class="description">Welcome to your coquette cat paradise—where pastel pink meets playful fluff! Click on a cat, press buttons, and let sweetness surprise you.</p>
+
+  <div class="gallery">
+    <img src="https://imgs.search.brave.com/Zf-QjvFtAM-IJoJXQGHW-F8SFQtp9GphNekBCrTjnk0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzL2ZmLzM1/L2Y4L2ZmMzVmOGQ1/ODNjNTIwMjRkYzhm/MzQ3MzM2YWJmY2E4/LmpwZw" alt="Cat 1" onclick="alert('You clicked a mysterious kitty!')">
+    <img src="https://imgs.search.brave.com/bYADCvvdK16OTWPbhXmO4lrrO4a2qjv4RMxihOb3s9c/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzL2NmLzcy/LzU1L2NmNzI1NWFl/NzM0NGNlNDRlNjJm/Nzg0ZmUxNjBjYTBk/LmpwZw" alt="Cat 2" onclick="alert('That cat looks super curious!')">
+    <img src="https://imgs.search.brave.com/IVOjPpxTgrjMrKY7zWb4lJ_CoAvICFzOtDx8j06G_lw/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzLzdhLzIz/L2IxLzdhMjNiMTdk/ZTJkYjU4ZDEyZjM1/NjEzNTFjNzkzZTA1/LmpwZw" alt="Cat 3" onclick="alert('A playful paw strikes again!')">
+    <img src="https://www.boredpanda.com/blog/wp-content/uploads/2023/07/64b652c80ca40_kllot4v0nlfa1__700.jpg" alt="Cat 4" onclick="alert('Peek-a-boo kitty!')">
+  </div>
+
+  <div class="video-container">
+    <!-- ✅ Working video that allows embedding -->
+    <iframe width="560" height="315" src="assets/catvid.mp4" title="Cute cats compilation"
+      frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen></iframe>
+  </div>
+
+  <button onclick="meow()">Meow!</button>
+  <button onclick="showFact()">Surprise Cat Fact</button>
+
+  <div class="background-selector">
+    <button onclick="changeBackground('pink')">Pink Background</button>
+    <button onclick="changeBackground('lavender')">Lavender Background</button>
+    <button onclick="changeBackground('beach')">Beach Background</button>
+  </div>
+
+  <p id="fact" style="font-size:1.1em; margin-top:20px;"></p>
+
+  <!-- Hidden audio element for meow -->
+  <audio id="meowSound">
+    <source src="assets/meow.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <footer>
+    Made with love 💕 for cat lovers everywhere. Stay sweet & stay fluffy!
+  </footer>
+
+  <script>
+    function meow() {
+      const sound = document.getElementById('meowSound');
+      sound.play();
+    }
+
+    function changeBackground(color) {
+      switch (color) {
+        case 'pink':
+          document.body.style.backgroundColor = '#ffe6f0';
+          document.body.style.backgroundImage = '';
+          break;
+        case 'lavender':
+          document.body.style.backgroundColor = 'lavenderblush';
+          document.body.style.backgroundImage = '';
+          break;
+        case 'beach':
+          document.body.style.backgroundColor = '';
+          document.body.style.backgroundImage = 'url("https://www.w3schools.com/w3images/beach.jpg")';
+          document.body.style.backgroundSize = 'cover';
+          break;
+      }
+    }
+
+    function showFact() {
+      const facts = [
+        'Cats sleep for 70% of their lives.',
+        'A group of kittens is called a kindle.',
+        'Cats have five toes on their front paws, but only four on the back.',
+        'Adult cats only meow to communicate with humans.'
+      ];
+      document.getElementById('fact').textContent = facts[Math.floor(Math.random() * facts.length)];
+    }
+  </script>
+
+</body>
+</html>
